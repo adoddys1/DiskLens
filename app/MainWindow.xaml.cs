@@ -17,6 +17,8 @@ namespace DiskLens;
 public static class Program {
     [STAThread]
     public static void Main(){
+        // A static dashboard and lists do not need a hardware rendering context.
+        RenderOptions.ProcessRenderMode=System.Windows.Interop.RenderMode.SoftwareOnly;
         CultureInfo.CurrentCulture=CultureInfo.GetCultureInfo("ru-RU");
         using var mutex=new Mutex(true,@"Local\DiskLens.Main.1",out bool owner);
         using var signal=new EventWaitHandle(false,EventResetMode.AutoReset,@"Local\DiskLens.Show.1");
